@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anu Boutique — Considered Fashion, Told in Fabric</title>
+<meta name="description" content="Anu Boutique is a made-to-last fashion house. Read the Journal, learn our story, and get in touch.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧵</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  /* ============================================
+     DESIGN TOKENS
+     Palette named after a tailor's swatch book —
+     grounded in fabric & dye, not a generic "elegant" default.
+  ============================================ */
+  :root{
+    --ink:        #241C1D;   /* body text */
+    --ink-soft:   #5B4E4F;   /* secondary text */
+    --madder:     #6B2338;   /* deep burgundy — primary accent, named for madder-root dye */
+    --madder-dark:#4A1626;
+    --ochre:      #C79A3C;   /* gold thread accent */
+    --silk:       #F2DFD1;   /* blush / raw silk */
+    --ivory:      #FBF6EE;   /* page background */
+    --line:       #E6D8C7;   /* hairline borders */
+    --paper:      #FFFFFF;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --max: 1180px;
+    --radius: 4px;
+    --stitch: repeating-linear-gradient(
+        100deg,
+        var(--ochre) 0px, var(--ochre) 7px,
+        transparent 7px, transparent 15px
+      );
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--ivory);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img, svg{ display:block; max-width:100%; }
+  a{ color: inherit; }
+  ul{ list-style: none; }
+  button, input, textarea{ font-family: inherit; font-size: inherit; color: inherit; }
+
+  .wrap{ max-width: var(--max); margin: 0 auto; padding: 0 28px; }
+
+  h1,h2,h3,h4{ font-family: var(--font-display); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; }
+  h2{ font-size: clamp(2rem, 4vw, 2.75rem); }
+  h3{ font-size: 1.3rem; }
+  .eyebrow{
+    font-family: var(--font-body);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    color: var(--madder);
+  }
+
+  /* the signature motif: a hand-stitched thread, reused as a divider
+     everywhere headings, cards and sections need a seam */
+  .stitch{
+    height: 3px;
+    background-image: var(--stitch);
+    border: none;
+  }
+
+  :focus-visible{
+    outline: 2px solid var(--madder);
+    outline-offset: 3px;
+  }
+
+  .skip-link{
+    position:absolute; left:-9999px; top:0;
+    background: var(--madder); color:#fff; padding: 12px 18px;
+    z-index: 999; border-radius: 0 0 6px 0;
+  }
+  .skip-link:focus{ left:0; }
+
+  /* ============================================
+     NAV
+  ============================================ */
+  .nav{
+    position: sticky; top:0; z-index: 100;
+    background: rgba(251,246,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 18px 28px;
+    max-width: var(--max); margin:0 auto;
+  }
+  .logo{
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 600;
+    text-decoration:none;
+    display:flex; align-items:center; gap:9px;
+  }
+  .logo em{
+    font-style: italic;
+    color: var(--madder);
+  }
+  .nav-links{
+    display:flex; gap: 34px; align-items:center;
+  }
+  .nav-links a{
+    text-decoration:none;
+    font-weight: 600;
+    font-size: 0.93rem;
+    position:relative;
+    padding: 4px 0;
+  }
+  .nav-links a::after{
+    content:"";
+    position:absolute; left:0; right:100%; bottom:-2px;
+    height:2px; background: var(--madder);
+    transition: right 0.25s ease;
+  }
+  .nav-links a:hover::after,
+  .nav-links a.active::after{ right:0; }
+
+  .nav-cta{
+    background: var(--madder);
+    color:#fff !important;
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 0.85rem !important;
+    text-decoration:none;
+  }
+  .nav-cta::after{ display:none; }
+  .nav-cta:hover{ background: var(--madder-dark); }
+
+  .hamburger{
+    display:none;
+    background:none; border:none; cursor:pointer;
+    width: 34px; height: 28px; position:relative;
+  }
+  .hamburger span{
+    position:absolute; left:0; right:0; height:2px; background: var(--ink);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+  .hamburger span:nth-child(1){ top:2px; }
+  .hamburger span:nth-child(2){ top:13px; }
+  .hamburger span:nth-child(3){ top:24px; }
+  .hamburger.open span:nth-child(1){ transform: translateY(11px) rotate(45deg); }
+  .hamburger.open span:nth-child(2){ opacity:0; }
+  .hamburger.open span:nth-child(3){ transform: translateY(-11px) rotate(-45deg); }
+
+  /* ============================================
+     HERO
+  ============================================ */
+  .hero{
+    padding: 88px 0 76px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size: clamp(2.6rem, 5.4vw, 4.1rem);
+    max-width: 12ch;
+  }
+  .hero h1 i{ color: var(--madder); font-style: italic; }
+  .hero-underline{
+    width: 190px; margin: 18px 0 26px;
+  }
+  .hero p.lede{
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 46ch;
+    margin-bottom: 34px;
+  }
+  .hero-ctas{ display:flex; gap:16px; flex-wrap:wrap; }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding: 14px 26px;
+    border-radius: 2px;
+    text-decoration:none;
+    font-weight:700;
+    font-size: 0.92rem;
+    cursor:pointer;
+    border: 1.5px solid var(--ink);
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .btn:hover{ transform: translateY(-2px); }
+  .btn-primary{
+    background: var(--madder); border-color: var(--madder); color:#fff;
+  }
+  .btn-primary:hover{ background: var(--madder-dark); border-color: var(--madder-dark); }
+  .btn-ghost{ background: transparent; color: var(--ink); }
+  .btn-ghost:hover{ background: var(--ink); color: var(--ivory); }
+
+  /* swatch book — decorative, ties directly to a boutique's world */
+  .swatches{
+    position: relative;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+  .swatch{
+    aspect-ratio: 1;
+    border-radius: 3px;
+    display:flex; align-items:flex-end;
+    padding: 10px;
+    font-size: 0.7rem;
+    font-weight:700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 24px -14px rgba(36,28,29,0.35);
+    transition: transform 0.3s ease;
+  }
+  .swatch:hover{ transform: rotate(-2deg) translateY(-4px); }
+  .swatch:nth-child(1){ background: var(--madder); color:#fff; }
+  .swatch:nth-child(2){ background: var(--ochre); color: var(--ink); }
+  .swatch:nth-child(3){ background: var(--silk); color: var(--ink); }
+  .swatch:nth-child(4){ background: var(--ink); color: var(--ivory); }
+  .swatch:nth-child(5){ background: #A9765B; color:#fff; }
+  .swatch:nth-child(6){ background: var(--paper); color: var(--ink); border:1px solid var(--line); }
+
+  /* ============================================
+     SECTION SHELL
+  ============================================ */
+  section{ padding: 96px 0; }
+  .section-head{ max-width: 640px; margin-bottom: 52px; }
+  .section-head .stitch{ width: 90px; margin: 14px 0 20px; }
+  .section-head h2{ margin-top: 10px; }
+  .section-head p{ color: var(--ink-soft); font-size: 1.05rem; margin-top: 14px; }
+
+  .bg-alt{ background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  /* ============================================
+     ABOUT
+  ============================================ */
+  .about-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items:start;
+  }
+  .about-copy p{ margin-bottom: 18px; color: var(--ink-soft); font-size: 1.02rem; }
+  .about-copy p:first-of-type{ font-size: 1.14rem; color: var(--ink); }
+
+  .values{
+    display:grid;
+    gap: 20px;
+  }
+  .value-card{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    padding: 24px 24px 22px;
+    border-radius: var(--radius);
+    position: relative;
+  }
+  .value-card::before{
+    content:"";
+    display:block;
+    height:3px;
+    width: 44px;
+    background-image: var(--stitch);
+    margin-bottom: 14px;
+  }
+  .value-card h3{ margin-bottom: 8px; }
+  .value-card p{ color: var(--ink-soft); font-size: 0.95rem; }
+
+  .timeline{
+    margin-top: 76px;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    position: relative;
+  }
+  .timeline::before{
+    content:"";
+    position:absolute; top:11px; left:0; right:0; height:3px;
+    background-image: var(--stitch);
+  }
+  .timeline-item{ position:relative; padding-top: 34px; }
+  .timeline-item::before{
+    content:"";
+    position:absolute; top:0; left:0;
+    width:23px; height:23px; border-radius:50%;
+    background: var(--ivory);
+    border: 3px solid var(--madder);
+  }
+  .timeline-item .year{
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--madder);
+    display:block; margin-bottom: 6px;
+  }
+  .timeline-item p{ color: var(--ink-soft); font-size: 0.94rem; }
+
+  /* ============================================
+     JOURNAL / BLOG — the site's main goal
+  ============================================ */
+  .journal-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 26px;
+  }
+  .post{
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow:hidden;
+  }
+  .post-top{
+    height: 5px;
+    background-image: var(--stitch);
+  }
+  .post-body{ padding: 28px; }
+  .tag{
+    display:inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 5px 10px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .tag-style{ background: var(--silk); color: var(--madder-dark); }
+  .tag-care{ background: #E4EEE2; color: #33613A; }
+  .tag-craft{ background: #F0E4C9; color: #7A5B12; }
+
+  .post h3{ margin-bottom: 8px; }
+  .post .meta{ font-size: 0.82rem; color: var(--ink-soft); margin-bottom: 14px; }
+  .post .excerpt{ color: var(--ink-soft); font-size: 0.96rem; margin-bottom: 16px; }
+
+  details.readmore{ border-top: 1px dashed var(--line); padding-top: 14px; }
+  details.readmore summary{
+    cursor:pointer;
+    list-style:none;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--madder);
+    display:flex; align-items:center; gap:8px;
+  }
+  details.readmore summary::-webkit-details-marker{ display:none; }
+  details.readmore summary .ico{
+    width: 18px; height:18px; border-radius:50%;
+    border: 1.5px solid var(--madder);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 0.85rem; line-height:1;
+    transition: transform 0.25s ease;
+  }
+  details.readmore[open] summary .ico{ transform: rotate(45deg); }
+  details.readmore .full{
+    padding-top: 14px;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+  details.readmore .full p{ margin-bottom: 12px; }
+
+  /* ============================================
+     CONTACT
+  ============================================ */
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
+  .field{ margin-bottom: 20px; }
+  .field label{
+    display:block; font-weight:700; font-size: 0.85rem; margin-bottom: 7px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    padding: 13px 15px;
+    border: 1.5px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--paper);
+    transition: border-color 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus{
+    border-color: var(--madder);
+    outline: none;
+  }
+  .field textarea{ resize: vertical; min-height: 120px; }
+  .field.err input, .field.err textarea{ border-color:#B3261E; }
+  .field .errmsg{ color:#B3261E; font-size: 0.8rem; margin-top: 5px; display:none; }
+  .field.err .errmsg{ display:block; }
+
+  #formStatus{
+    margin-top: 16px;
+    padding: 13px 16px;
+    border-radius: var(--radius);
+    font-size: 0.9rem;
+    display:none;
+  }
+  #formStatus.show{ display:block; }
+  #formStatus.ok{ background:#E4EEE2; color:#2B5C31; }
+
+  .hours-card{
+    background: var(--madder);
+    color: var(--ivory);
+    padding: 34px;
+    border-radius: var(--radius);
+  }
+  .hours-card h3{ color:#fff; margin-bottom: 4px; }
+  .hours-card .stitch{ background-image: repeating-linear-gradient(100deg, var(--ochre) 0 7px, transparent 7px 15px); margin: 14px 0 22px; width: 70px; }
+  .hours-row{
+    display:flex; justify-content:space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.18);
+    font-size: 0.95rem;
+  }
+  .hours-row:last-of-type{ border-bottom:none; }
+  .hours-row .day{ font-weight: 700; }
+  .contact-info{ margin-top: 26px; font-size: 0.92rem; opacity: 0.92; }
+  .contact-info div{ margin-bottom: 8px; }
+
+  /* ============================================
+     FOOTER
+  ============================================ */
+  footer{
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 56px 0 28px;
+  }
+  .footer-grid{
+    display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    margin-bottom: 24px;
+  }
+  .footer-grid .logo{ color:#fff; }
+  footer p.tag-line{ color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-top: 10px; max-width: 34ch; }
+  .footer-links{ display:flex; gap: 46px; flex-wrap:wrap; }
+  .footer-links h4{ font-size: 0.78rem; text-transform:uppercase; letter-spacing:0.1em; color: var(--ochre); margin-bottom: 14px; }
+  .footer-links ul li{ margin-bottom: 9px; }
+  .footer-links a{ text-decoration:none; color: rgba(255,255,255,0.78); font-size: 0.92rem; }
+  .footer-links a:hover{ color:#fff; }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap: 12px;
+    font-size: 0.82rem; color: rgba(255,255,255,0.55);
+  }
+  .socials{ display:flex; gap: 14px; }
+  .socials a{
+    width:34px; height:34px; border-radius:50%;
+    border: 1px solid rgba(255,255,255,0.3);
+    display:flex; align-items:center; justify-content:center;
+    text-decoration:none;
+  }
+  .socials a:hover{ border-color:#fff; }
+  .socials svg{ width:15px; height:15px; fill: #fff; }
+
+  /* back to top */
+  #toTop{
+    position: fixed; right: 22px; bottom: 22px;
+    width: 44px; height:44px; border-radius:50%;
+    background: var(--madder); color:#fff; border:none;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; box-shadow: 0 8px 20px -8px rgba(0,0,0,0.4);
+    opacity:0; pointer-events:none; transform: translateY(10px);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 90;
+  }
+  #toTop.show{ opacity:1; pointer-events:auto; transform:none; }
+
+  /* scroll reveal */
+  .reveal{ opacity:0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* ============================================
+     RESPONSIVE
+  ============================================ */
+  @media (max-width: 880px){
+    .hero-grid{ grid-template-columns: 1fr; }
+    .swatches{ max-width: 340px; }
+    .about-grid, .contact-grid{ grid-template-columns: 1fr; }
+    .journal-grid{ grid-template-columns: 1fr; }
+    .timeline{ grid-template-columns: 1fr; gap: 26px; }
+    .timeline::before{ width:3px; height:100%; top:0; left:11px; right:auto; }
+    .timeline-item{ padding-left: 40px; padding-top:0; }
+    .timeline-item::before{ left:0; top:2px; }
+    .footer-grid{ flex-direction:column; }
+  }
+  @media (max-width: 720px){
+    .nav-links{
+      position:fixed; top:64px; left:0; right:0; bottom:0;
+      background: var(--ivory);
+      flex-direction:column; align-items:flex-start;
+      padding: 30px 28px; gap: 24px;
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+    }
+    .nav-links.open{ transform: translateX(0); }
+    .hamburger{ display:block; }
+    .nav-cta{ margin-top: 8px; }
+  }
+  @media (max-width: 520px){
+    section{ padding: 68px 0; }
+    .hero{ padding: 56px 0 48px; }
+    .swatches{ grid-template-columns: repeat(3, 1fr); max-width:none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="logo">Anu <em>Boutique</em></a>
+    <nav>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home" class="nav-a active">Home</a></li>
+        <li><a href="#about" class="nav-a">About</a></li>
+        <li><a href="#journal" class="nav-a">Journal</a></li>
+        <li><a href="#contact" class="nav-a">Contact</a></li>
+        <li><a href="#journal" class="nav-cta">Read the Journal</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">A fashion house, considered</p>
+        <h1>Every piece starts with <i>a swatch</i> and a story.</h1>
+        <div class="stitch hero-underline" role="presentation"></div>
+        <p class="lede">Anu Boutique designs clothing meant to be worn for years, not seasons — cut from honest fabric, finished by hand, and written about in the Journal so you always know the story behind what you're wearing.</p>
+        <div class="hero-ctas">
+          <a href="#journal" class="btn btn-primary">Read the Journal</a>
+          <a href="#about" class="btn btn-ghost">Our Story</a>
+        </div>
+      </div>
+      <div class="swatches reveal" aria-hidden="true">
+        <div class="swatch">Madder</div>
+        <div class="swatch">Ochre</div>
+        <div class="swatch">Silk</div>
+        <div class="swatch">Ink</div>
+        <div class="swatch">Clay</div>
+        <div class="swatch">Raw Cotton</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about" class="bg-alt">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">Our Story</p>
+          <h2>Why we're different</h2>
+          <div class="stitch" style="width:90px;margin:16px 0 24px;"></div>
+          <p>Anu Boutique began on a single sewing table with one rule that never changed: if a piece won't last five years in someone's closet, we don't make it.</p>
+          <p>We work with a small circle of mills and tailors instead of chasing every trend, which means fewer styles, released slower, made properly. Most fashion is designed to be replaced. We design the opposite — clothing you reach for on a hard day because you already know it fits.</p>
+          <p>That's also why we write. The Journal exists so you can see the fabric, the fitting, and the decisions behind every piece before it ever reaches a rack — the parts of a boutique most shoppers never get to see.</p>
+        </div>
+        <div class="values rev
